@@ -5,47 +5,83 @@ description: Play free online games at DeblockedGames. Browse and enjoy a huge c
 ---
 
 <script>
-  const p = new URLSearchParams(window.location.search);
-  let g = [];
-  {% for game in site.games %}
-    g.push({ 
-      title: "{{ game.title | escape }}", 
-      url: "{{ game.url | relative_url }}", 
-      image: "{{ game.image | escape }}" 
-    });
-  {% endfor %}
-  setTimeout(() => {
-    if (p.has("query")) {
-      document.querySelector("#s").textContent = `Searching for: ${p.get("query")}`;
-      const q = p.get("query").toLowerCase();
-      const filtered = g.filter(game => game.title.toLowerCase().includes(q));
-      const grid = document.querySelector(".game-grid");
-      grid.innerHTML = "";
-      if (filtered.length === 0) {
-        grid.innerHTML = "<p>No games found.</p>";
-      } else {
-        filtered.forEach(game => {
-          const a = document.createElement("a");
-          a.href = game.url;
-          a.className = "game-card";
-          a.title = game.title;
-          a.innerHTML = `
-            <img src="${game.image}" alt="${game.title}">
-            <div class="game-title">${game.title}</div>
-          `;
-          grid.appendChild(a);
-        });
-      }
-      document.querySelector("#s").style.display = "block";
+  const params = new URLSearchParams(window.location.search);
+  const games = [
+    {% for game in site.games %}
+      { title: {{ game.title | jsonify }}, url: {{ game.url | relative_url | jsonify }}, image: {{ game.image | jsonify }} }{% unless forloop.last %},{% endunless %}
+    {% endfor %}
+  ];
+
+  function renderGames(filtered, status) {
+    const grid = document.querySelector(".game-grid");
+    const statusElement = document.querySelector("#search-status");
+    grid.innerHTML = "";
+
+    if (filtered.length === 0) {
+      grid.innerHTML = "<p>No games found.</p>";
+    } else {
+      filtered.forEach(game => {
+        const card = document.createElement("a");
+        card.href = game.url;
+        card.className = "game-card";
+        card.title = game.title;
+        card.innerHTML = `<img src="${game.image}" alt="${game.title}"><div class="game-title">${game.title}</div>`;
+        grid.appendChild(card);
+      });
     }
-  }, 500);
+
+    if (status) {
+      statusElement.textContent = status;
+      statusElement.style.display = "block";
+    } else {
+      statusElement.style.display = "none";
+    }
+  }
+
+  if (params.has("query")) {
+    const query = params.get("query").trim();
+    if (query) {
+      const filtered = games.filter(game => game.title.toLowerCase().includes(query.toLowerCase()));
+      renderGames(filtered, `Searching for: ${query}`);
+    }
+  }
+
+  document.querySelectorAll(".category-chip").forEach(button => {
+    button.addEventListener("click", () => {
+      document.querySelectorAll(".category-chip").forEach(chip => chip.classList.remove("active"));
+      button.classList.add("active");
+      const category = button.dataset.category;
+      if (category === "all") {
+        renderGames(games);
+      } else {
+        const keywords = {
+          action: ["stickman", "basket", "terraria", "cattle", "escape"],
+          racing: ["road", "crossy", "duck"],
+          skill: ["geometry", "flappy", "snake", "mine", "pizzeria"],
+          adventure: ["minecraft", "duck", "terraria", "road"]
+        }[category];
+        renderGames(games.filter(game => keywords.some(keyword => game.title.toLowerCase().includes(keyword))));
+      }
+    });
+  });
 </script>
 
-<p id="s" style="display: none;"></p>
+<div class="page-heading">
+  <h1 id="popular">Trending Games</h1>
+  <div class="game-count"><strong>{{ site.games | size }}</strong> games and counting</div>
+</div>
 
-<p style="width:100%;text-align:center;"><span style="color: #a7d97a;">{{ site.games | size }}</span> games and counting!</p>
+<div class="category-row" aria-label="Game categories">
+  <button class="category-chip active" type="button" data-category="all">All</button>
+  <button class="category-chip" type="button" data-category="action">Action</button>
+  <button class="category-chip" type="button" data-category="racing">Racing</button>
+  <button class="category-chip" type="button" data-category="skill">Skill</button>
+  <button class="category-chip" type="button" data-category="adventure">Adventure</button>
+</div>
 
-<section class="game-grid">
+<p id="search-status"></p>
+
+<section class="game-grid" aria-label="Games">
   {% for game in site.games %}
     <a href="{{ game.url | relative_url }}" class="game-card" title="{{ game.title }}">
       <img src="{{ game.image }}" alt="{{ game.title }}">
@@ -53,65 +89,3 @@ description: Play free online games at DeblockedGames. Browse and enjoy a huge c
     </a>
   {% endfor %}
 </section>
-
-<style>
-  /* Game grid container */
-  .game-grid {
-    max-width: 1200px;
-    margin: 40px auto;
-    padding: 0 15px;
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-    gap: 20px;
-  }
-
-  /* Each game card */
-  .game-card {
-    position: relative;
-    display: block;
-    border-radius: 8px;
-    overflow: hidden;
-    background: #222a24;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.28);
-    cursor: pointer;
-    text-decoration: none;
-    color: inherit;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-  }
-
-  .game-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 8px 20px rgba(0,0,0,0.42);
-  }
-
-  /* Game cover image */
-  .game-card img {
-    width: 100%;
-    height: 140px;
-    object-fit: cover;
-    border-radius: 8px;
-    display: block;
-  }
-
-  /* Title overlay - initially hidden */
-  .game-title {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    background: rgba(0,0,0,0.6);
-    color: white;
-    font-weight: bold;
-    font-size: 1rem;
-    padding: 8px 10px;
-    opacity: 0;
-    transition: opacity 0.3s ease;
-    border-radius: 0 0 16px 16px;
-    pointer-events: none;
-  }
-
-  /* Show title on hover */
-  .game-card:hover .game-title {
-    opacity: 1;
-  }
-</style>
