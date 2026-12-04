@@ -38,30 +38,56 @@ description: Play free online games at DeblockedGames. Browse and enjoy a huge c
     }
   }
 
+  const categoryKeywords = {
+    action: ["stickman", "basket", "terraria", "cattle", "escape", "dino"],
+    racing: ["road", "crossy", "duck"],
+    skill: ["geometry", "flappy", "snake", "mine", "pizzeria", "meltdown", "world", "scratch"],
+    adventure: ["minecraft", "duck", "terraria", "road", "escape"]
+  };
+
+  function applyCategory(category) {
+    document.querySelectorAll(".category-chip").forEach(chip => {
+      chip.classList.toggle("active", chip.dataset.category === category);
+    });
+    document.querySelectorAll(".sidebar-nav .nav-item").forEach(item => {
+      item.classList.toggle("active", item.dataset.category === category);
+    });
+
+    if (category === "all") {
+      renderGames(games);
+      document.querySelector(".page-heading h1").textContent = "All Games";
+    } else if (category === "popular") {
+      renderGames(games.slice(0, 18));
+      document.querySelector(".page-heading h1").textContent = "Popular Games";
+    } else {
+      const keywords = categoryKeywords[category] || [];
+      const filtered = games.filter(game =>
+        keywords.some(keyword => game.title.toLowerCase().includes(keyword))
+      );
+      const heading = `${category.charAt(0).toUpperCase()}${category.slice(1)} Games`;
+      renderGames(filtered, heading);
+      document.querySelector(".page-heading h1").textContent = heading;
+    }
+  }
+
   if (params.has("query")) {
     const query = params.get("query").trim();
     if (query) {
       const filtered = games.filter(game => game.title.toLowerCase().includes(query.toLowerCase()));
       renderGames(filtered, `Searching for: ${query}`);
     }
+  } else if (params.has("category")) {
+    applyCategory(params.get("category").toLowerCase());
   }
 
   document.querySelectorAll(".category-chip").forEach(button => {
     button.addEventListener("click", () => {
-      document.querySelectorAll(".category-chip").forEach(chip => chip.classList.remove("active"));
-      button.classList.add("active");
       const category = button.dataset.category;
-      if (category === "all") {
-        renderGames(games);
-      } else {
-        const keywords = {
-          action: ["stickman", "basket", "terraria", "cattle", "escape"],
-          racing: ["road", "crossy", "duck"],
-          skill: ["geometry", "flappy", "snake", "mine", "pizzeria"],
-          adventure: ["minecraft", "duck", "terraria", "road"]
-        }[category];
-        renderGames(games.filter(game => keywords.some(keyword => game.title.toLowerCase().includes(keyword))));
-      }
+      const url = new URL(window.location.href);
+      url.search = "";
+      url.searchParams.set("category", category);
+      window.history.replaceState({}, "", url);
+      applyCategory(category);
     });
   });
 </script>
@@ -73,6 +99,7 @@ description: Play free online games at DeblockedGames. Browse and enjoy a huge c
 
 <div class="category-row" aria-label="Game categories">
   <button class="category-chip active" type="button" data-category="all">All</button>
+  <button class="category-chip" type="button" data-category="popular">🔥 Popular</button>
   <button class="category-chip" type="button" data-category="action">Action</button>
   <button class="category-chip" type="button" data-category="racing">Racing</button>
   <button class="category-chip" type="button" data-category="skill">Skill</button>

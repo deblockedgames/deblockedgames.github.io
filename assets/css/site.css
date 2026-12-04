@@ -145,6 +145,11 @@ button, input { font: inherit; }
   transition: 0.2s;
 }
 
+.header-icon {
+  color: var(--deblocked-green);
+  border-color: rgba(131, 196, 91, 0.42);
+  background: rgba(131, 196, 91, 0.1);
+}
 .about-blank-button { padding: 0 14px; font-weight: 700; }
 .header-icon { width: 44px; display: grid; place-items: center; font-size: 20px; }
 .about-blank-button:hover,

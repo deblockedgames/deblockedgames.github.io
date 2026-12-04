@@ -11,7 +11,7 @@
     </form>
   </div>
   <div class="header-actions">
-    <button class="header-icon" type="button" aria-label="Recently played" title="Recently played">◷</button>
+    <button class="header-icon" type="button" aria-label="Recently played" title="Recently played">⏱</button>
     <button class="about-blank-button" id="open-in-about-blank" type="button">Open in about:blank</button>
   </div>
 </header>
@@ -21,20 +21,23 @@
     <a class="nav-item active" href="/" aria-label="Home">
       <span class="nav-icon">⌂</span><span class="nav-text">Home</span>
     </a>
-    <a class="nav-item" href="/?query=" aria-label="All games">
+    <a class="nav-item" href="/?category=all" data-category="all" aria-label="All games">
       <span class="nav-icon">✦</span><span class="nav-text">All Games</span>
     </a>
-    <a class="nav-item" href="/#popular" aria-label="Popular">
-      <span class="nav-icon">♨</span><span class="nav-text">Popular</span>
+    <a class="nav-item" href="/?category=popular" data-category="popular" aria-label="Popular">
+      <span class="nav-icon">🔥</span><span class="nav-text">Popular</span>
     </a>
     <div class="sidebar-rule"></div>
-    <a class="nav-item" href="/?query=road" aria-label="Racing">
+    <a class="nav-item" href="/?category=action" data-category="action" aria-label="Action">
+      <span class="nav-icon">⚡</span><span class="nav-text">Action</span>
+    </a>
+    <a class="nav-item" href="/?category=racing" data-category="racing" aria-label="Racing">
       <span class="nav-icon">🏁</span><span class="nav-text">Racing</span>
     </a>
-    <a class="nav-item" href="/?query=duck" aria-label="Adventure">
+    <a class="nav-item" href="/?category=adventure" data-category="adventure" aria-label="Adventure">
       <span class="nav-icon">◆</span><span class="nav-text">Adventure</span>
     </a>
-    <a class="nav-item" href="/?query=geometry" aria-label="Skill">
+    <a class="nav-item" href="/?category=skill" data-category="skill" aria-label="Skill">
       <span class="nav-icon">◈</span><span class="nav-text">Skill</span>
     </a>
   </nav>
