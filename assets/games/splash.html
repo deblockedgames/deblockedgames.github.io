@@ -50,6 +50,14 @@
             transition: opacity 0.45s ease;
         }
         body.fade-in { opacity: 1; }
+        @keyframes card-enter {
+            from { opacity: 0; transform: translateY(18px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        @keyframes shield-float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-9px); }
+        }
         .container {
             width: min(900px, 100%);
             min-height: 360px;
@@ -64,6 +72,11 @@
             box-shadow: 0 24px 80px rgba(0, 0, 0, 0.48);
             backdrop-filter: blur(18px);
             -webkit-backdrop-filter: blur(18px);
+            opacity: 0;
+            transform: translateY(18px) scale(0.98);
+        }
+        body.fade-in .container {
+            animation: card-enter 650ms cubic-bezier(0.2, 0.75, 0.25, 1) forwards;
         }
         .content {
             min-width: 0;
@@ -133,6 +146,9 @@
             height: 132px;
             filter: drop-shadow(0 10px 24px rgba(131, 196, 91, 0.2));
         }
+        body.fade-in .logo img {
+            animation: shield-float 4s ease-in-out 650ms infinite;
+        }
         @media (max-width: 640px) {
             body { padding: 14px; }
             .container {
@@ -151,7 +167,11 @@
             .logo img { width: 84px; height: 84px; }
         }
         @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after { transition-duration: 0.01ms !important; }
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
         }
     </style>
 </head>
