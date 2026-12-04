@@ -6,8 +6,8 @@
   --border: rgba(255, 255, 255, 0.08);
   --text: #e9edf5;
   --muted: #94a3b8;
-  --accent: #ff0033;
-  --accent-hover: #ff3159;
+  --accent: #83c45b;
+  --accent-hover: #a7d97a;
   --deblocked-green: #83c45b;
   --deblocked-green-dark: #35512c;
   --header-height: 72px;
@@ -27,9 +27,9 @@ body {
   overflow-x: hidden;
   color: var(--text);
   background:
-    radial-gradient(circle at 18% 10%, rgba(255, 0, 51, 0.035), transparent 28%),
+    radial-gradient(circle at 18% 10%, rgba(131, 196, 91, 0.055), transparent 28%),
     radial-gradient(circle at 72% 8%, rgba(131, 196, 91, 0.055), transparent 24%),
-    radial-gradient(circle at 82% 78%, rgba(0, 242, 255, 0.025), transparent 30%),
+    radial-gradient(circle at 82% 78%, rgba(131, 196, 91, 0.035), transparent 30%),
     var(--bg);
   font-family: Inter, "Segoe UI", Arial, sans-serif;
   line-height: 1.5;
@@ -122,9 +122,9 @@ button, input { font: inherit; }
 
 .search-bar input::placeholder { color: #768397; }
 .search-bar input:focus {
-  border-color: rgba(255, 0, 51, 0.55);
+  border-color: rgba(131, 196, 91, 0.6);
   background: rgba(255, 255, 255, 0.065);
-  box-shadow: 0 0 0 3px rgba(255, 0, 51, 0.08);
+  box-shadow: 0 0 0 3px rgba(131, 196, 91, 0.12);
 }
 
 .header-actions {
@@ -154,8 +154,8 @@ button, input { font: inherit; }
 .header-icon { width: 44px; display: grid; place-items: center; font-size: 20px; }
 .about-blank-button:hover,
 .header-icon:hover {
-  border-color: rgba(255, 0, 51, 0.45);
-  background: rgba(255, 0, 51, 0.12);
+  border-color: rgba(131, 196, 91, 0.5);
+  background: rgba(131, 196, 91, 0.14);
   color: #fff;
 }
 
@@ -208,7 +208,7 @@ button, input { font: inherit; }
 .nav-item:hover { color: #fff; background: rgba(255, 255, 255, 0.06); }
 .nav-item.active {
   color: #fff;
-  background: linear-gradient(90deg, rgba(255, 0, 51, 0.2), rgba(255, 0, 51, 0.055));
+  background: linear-gradient(90deg, rgba(131, 196, 91, 0.2), rgba(131, 196, 91, 0.055));
   box-shadow: inset 3px 0 var(--accent);
 }
 
@@ -327,8 +327,8 @@ button, input { font: inherit; }
 .game-card:hover {
   z-index: 2;
   transform: translateY(-5px) scale(1.025);
-  border-color: rgba(255, 0, 51, 0.58);
-  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.38), 0 0 20px rgba(255, 0, 51, 0.12);
+  border-color: rgba(131, 196, 91, 0.58);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.38), 0 0 20px rgba(131, 196, 91, 0.14);
 }
 .game-card img {
   width: 100%;
@@ -416,7 +416,7 @@ button, input { font: inherit; }
   font-size: 18px;
   transition: 0.16s;
 }
-.fullscreen-icon:hover { color: #fff; border-color: var(--accent); background: rgba(255, 0, 51, 0.12); }
+.fullscreen-icon:hover { color: #fff; border-color: var(--accent); background: rgba(131, 196, 91, 0.14); }
 
 .proxy-info {
   max-width: 760px;
