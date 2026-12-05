@@ -134,18 +134,22 @@ button, input { font: inherit; }
   gap: 8px;
 }
 
-.about-blank-button {
+.header-action-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   height: 44px;
   border: 1px solid var(--border);
   border-radius: 12px;
+  padding: 0 14px;
   color: var(--text);
   background: rgba(255, 255, 255, 0.045);
+  font-weight: 700;
   cursor: pointer;
   transition: 0.2s;
 }
 
-.about-blank-button { padding: 0 14px; font-weight: 700; }
-.about-blank-button:hover {
+.header-action-button:hover {
   border-color: rgba(131, 196, 91, 0.5);
   background: rgba(131, 196, 91, 0.14);
   color: #fff;
@@ -439,7 +443,7 @@ button, input { font: inherit; }
   .brand { width: auto; flex-basis: auto; }
   .brand-name { display: none; }
   .brand a { font-size: 18px; }
-  .about-blank-button { display: none; }
+  .header-action-button { display: none; }
   .game-grid { grid-template-columns: repeat(4, minmax(100px, 1fr)); }
   .sidebar { width: 62px; }
   .sidebar:hover, .sidebar.is-expanded { width: 200px; }
